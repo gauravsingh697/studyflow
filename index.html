@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyFlow - A modern, minimalist student productivity dashboard for managing tasks, tracking focus sessions, and monitoring study progress.">
+  <title>StudyFlow — Student Productivity Dashboard</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Mobile Top Header (Visible on Mobile/Tablet) -->
+  <header class="mobile-header" aria-label="Mobile Navigation Bar">
+    <div class="mobile-brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          <path d="M8 7h8"></path>
+          <path d="M8 11h6"></path>
+        </svg>
+      </div>
+      <span class="brand-title">StudyFlow</span>
+    </div>
+    <div class="mobile-header-actions">
+      <button class="theme-toggle-btn icon-btn" id="mobileThemeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="menu-toggle-btn icon-btn" id="menuToggleBtn" aria-label="Open navigation sidebar" aria-expanded="false" aria-controls="appSidebar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar Overlay Backdrop for Mobile -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <!-- Main Layout Grid -->
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" id="appSidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M8 7h8"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">StudyFlow</span>
+            <span class="brand-badge">Student OS</span>
+          </div>
+        </div>
+        <button class="sidebar-close-btn icon-btn" id="sidebarCloseBtn" aria-label="Close navigation sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list" role="list">
+          <li class="nav-item">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#tasks" class="nav-link" data-section="tasks">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>Study Tasks</span>
+              <span class="nav-count-badge" id="navPendingCount">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#timer" class="nav-link" data-section="timer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Focus Timer</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#subjects" class="nav-link" data-section="subjects">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Subjects</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#stats" class="nav-link" data-section="stats">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Analytics</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Mini Goal Card -->
+      <div class="sidebar-goal-card">
+        <div class="goal-header">
+          <span class="goal-title">Weekly Focus Goal</span>
+          <span class="goal-value" id="sidebarGoalPercent">0%</span>
+        </div>
+        <div class="progress-bar-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar-fill" id="sidebarGoalBar" style="width: 0%"></div>
+        </div>
+        <span class="goal-caption" id="sidebarGoalText">0 / 20 hours focused</span>
+      </div>
+
+      <!-- User Profile & Theme Controller -->
+      <div class="sidebar-footer">
+        <div class="user-profile-badge" id="openProfileBtn" role="button" tabindex="0" title="Click to edit profile">
+          <div class="user-avatar" id="userAvatarText">G</div>
+          <div class="user-details">
+            <span class="user-name" id="sidebarUserName">Gaurav</span>
+            <span class="user-role">Full Stack Intern</span>
+          </div>
+          <svg class="edit-profile-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </div>
+
+        <div class="footer-actions">
+          <button class="theme-toggle-btn icon-btn" id="desktopThemeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="theme-text">Theme</span>
+          </button>
+          <button class="reset-data-btn icon-btn" id="resetDataBtn" title="Reset to sample data" aria-label="Reset to default sample data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <polyline points="23 20 23 14 17 14"></polyline>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main" id="mainContent">
+      <!-- Top Welcome Banner -->
+      <header class="dashboard-header" id="dashboard">
+        <div class="greeting-content">
+          <div class="greeting-badge">
+            <span class="greeting-icon" id="greetingIcon" aria-hidden="true">☀️</span>
+            <span id="currentDateText">Saturday, November 28, 2026</span>
+          </div>
+          <h1 class="greeting-heading">
+            <span id="greetingTimeText">Good morning</span>, <span id="userNameGreeting">Gaurav</span>!
+          </h1>
+          <p class="greeting-quote" id="motivationalQuote">
+            "Small daily disciplines compound into extraordinary academic breakthroughs."
+          </p>
+        </div>
+        <div class="greeting-cta-group">
+          <button class="btn btn-secondary" id="bannerFocusBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Focus Session</span>
+          </button>
+          <button class="btn btn-primary" id="bannerAddTaskBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>New Study Task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Key Daily Statistics Cards (Grid 1x4) -->
+      <section class="stats-overview" aria-label="Daily Study Statistics">
+        <article class="stat-card">
+          <div class="stat-icon-wrapper mocha-accent" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <span class="stat-label">Tasks Completed</span>
+            <div class="stat-number-row">
+              <h2 class="stat-value" id="statTasksCount">0/0</h2>
+              <span class="stat-pill" id="statTasksPill">0%</span>
+            </div>
+            <p class="stat-caption" id="statTasksCaption">0 tasks remaining today</p>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon-wrapper blue-accent" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <span class="stat-label">Focus Time Today</span>
+            <div class="stat-number-row">
+              <h2 class="stat-value" id="statFocusTime">0m</h2>
+              <span class="stat-pill positive" id="statFocusSessionsCount">0 sessions</span>
+            </div>
+            <p class="stat-caption" id="statFocusCaption">Target: 3h daily study</p>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon-wrapper amber-accent" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <span class="stat-label">Study Streak</span>
+            <div class="stat-number-row">
+              <h2 class="stat-value" id="statStreakDays">1 Day</h2>
+              <span class="stat-pill amber">Active 🔥</span>
+            </div>
+            <p class="stat-caption" id="statStreakCaption">Consistency makes mastery</p>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon-wrapper green-accent" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <span class="stat-label">Weekly Progress</span>
+            <div class="stat-number-row">
+              <h2 class="stat-value" id="statWeeklyPercent">0%</h2>
+              <span class="stat-pill green" id="statWeeklyHours">0 / 20h</span>
+            </div>
+            <p class="stat-caption" id="statWeeklyRemaining">20h remaining this week</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Dashboard Two-Column Workspace Grid -->
+      <div class="dashboard-grid">
+        <!-- Left Column: Study Task Manager -->
+        <section class="task-manager-section" id="tasks" aria-labelledby="tasksSectionHeading">
+          <div class="dashboard-card main-task-card">
+            <!-- Card Header -->
+            <div class="card-header">
+              <div class="card-header-title">
+                <div class="card-header-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4"></polyline>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="tasksSectionHeading" class="card-title">Study Task Manager</h2>
+                  <p class="card-subtitle">Organize coursework, assignments, and study sessions</p>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="openAddTaskModalBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Add Task</span>
+              </button>
+            </div>
+
+            <!-- Task Filters Toolbar -->
+            <div class="task-toolbar">
+              <!-- Search Input -->
+              <div class="search-input-wrapper">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="taskSearchInput" class="task-search-input" placeholder="Search tasks by title or note..." aria-label="Search study tasks">
+                <button class="clear-search-btn" id="clearSearchBtn" aria-label="Clear search" hidden>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="filter-pills" role="tablist" aria-label="Task status filters">
+                <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+                  All <span class="pill-count" id="countAll">0</span>
+                </button>
+                <button class="filter-pill" data-filter="today" role="tab" aria-selected="false">
+                  Due Today <span class="pill-count" id="countToday">0</span>
+                </button>
+                <button class="filter-pill" data-filter="pending" role="tab" aria-selected="false">
+                  Pending <span class="pill-count" id="countPending">0</span>
+                </button>
+                <button class="filter-pill" data-filter="completed" role="tab" aria-selected="false">
+                  Completed <span class="pill-count" id="countCompleted">0</span>
+                </button>
+              </div>
+
+              <!-- Filter Dropdowns Row -->
+              <div class="filter-dropdowns">
+                <div class="select-wrapper">
+                  <label for="filterSubjectSelect" class="sr-only">Filter by subject</label>
+                  <select id="filterSubjectSelect" class="form-select form-select-sm" aria-label="Filter tasks by subject">
+                    <option value="all">All Subjects</option>
+                  </select>
+                </div>
+
+                <div class="select-wrapper">
+                  <label for="filterPrioritySelect" class="sr-only">Filter by priority</label>
+                  <select id="filterPrioritySelect" class="form-select form-select-sm" aria-label="Filter tasks by priority">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                  </select>
+                </div>
+
+                <div class="select-wrapper">
+                  <label for="sortBySelect" class="sr-only">Sort tasks</label>
+                  <select id="sortBySelect" class="form-select form-select-sm" aria-label="Sort tasks">
+                    <option value="date-asc">Due Date (Earliest)</option>
+                    <option value="date-desc">Due Date (Latest)</option>
+                    <option value="priority">Priority (Highest)</option>
+                    <option value="title">Title (A-Z)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Task List -->
+            <div class="task-list-wrapper">
+              <ul class="task-list" id="taskList" role="list" aria-live="polite">
+                <!-- Injected via JavaScript -->
+              </ul>
+
+              <!-- Empty State -->
+              <div class="task-empty-state" id="taskEmptyState" hidden>
+                <div class="empty-icon-wrap" aria-hidden="true">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </div>
+                <h3 class="empty-title" id="emptyTitle">No study tasks found</h3>
+                <p class="empty-desc" id="emptySubtitle">You have zero tasks matching your current filter. Create a task to kickstart your productivity!</p>
+                <button class="btn btn-primary btn-sm" id="emptyAddTaskBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>Create First Task</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Focus Timer, Subjects & Analytics -->
+        <div class="widgets-column">
+          <!-- Widget 1: Focus Study Timer (Pomodoro) -->
+          <section class="dashboard-card timer-card" id="timer" aria-labelledby="timerHeading">
+            <div class="card-header">
+              <div class="card-header-title">
+                <div class="card-header-icon blue-accent" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="timerHeading" class="card-title">Study Timer</h2>
+                  <p class="card-subtitle">Pomodoro technique for peak focus</p>
+                </div>
+              </div>
+              <div class="timer-sound-control">
+                <button class="icon-btn" id="timerSoundToggle" aria-label="Toggle timer chime audio" title="Sound notifications">
+                  <svg class="sound-on-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <svg class="sound-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                    <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
+                    <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Timer Mode Selector Tabs -->
+            <div class="timer-modes" role="tablist" aria-label="Timer mode selection">
+              <button class="timer-mode-btn active" data-mode="pomodoro" role="tab" aria-selected="true">Pomodoro (25m)</button>
+              <button class="timer-mode-btn" data-mode="shortBreak" role="tab" aria-selected="false">Short Break (5m)</button>
+              <button class="timer-mode-btn" data-mode="longBreak" role="tab" aria-selected="false">Long Break (15m)</button>
+              <button class="timer-mode-btn" data-mode="custom" role="tab" aria-selected="false">Custom</button>
+            </div>
+
+            <!-- Custom Timer Inputs (Hidden until Custom mode is active) -->
+            <div class="custom-timer-row" id="customTimerRow" hidden>
+              <label for="customMinutesInput" class="custom-input-label">Minutes:</label>
+              <input type="number" id="customMinutesInput" min="1" max="120" value="30" class="form-input form-input-sm" aria-label="Custom timer duration in minutes">
+              <button class="btn btn-secondary btn-sm" id="applyCustomTimerBtn">Set Timer</button>
+            </div>
+
+            <!-- Timer Circular Visual Display -->
+            <div class="timer-display-area">
+              <div class="timer-circle-container">
+                <svg class="timer-progress-svg" viewBox="0 0 240 240" aria-hidden="true">
+                  <circle class="timer-circle-track" cx="120" cy="120" r="104" />
+                  <circle class="timer-circle-progress" id="timerProgressRing" cx="120" cy="120" r="104" />
+                </svg>
+                <div class="timer-digits-wrapper">
+                  <span class="timer-digits" id="timerDigitsDisplay" aria-live="off">25:00</span>
+                  <span class="timer-mode-badge" id="timerActiveModeBadge">Focus Session</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Target Subject Dropdown for Focus Session -->
+            <div class="timer-target-subject">
+              <label for="timerSubjectSelect" class="timer-subject-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Logging time to:</span>
+              </label>
+              <select id="timerSubjectSelect" class="form-select form-select-sm" aria-label="Subject to log focus time toward">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+
+            <!-- Timer Action Buttons -->
+            <div class="timer-controls">
+              <button class="btn btn-secondary btn-icon-only" id="timerResetBtn" title="Reset Timer" aria-label="Reset Timer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+              </button>
+              <button class="btn btn-primary btn-timer-main" id="timerStartPauseBtn" aria-label="Start Timer">
+                <svg class="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <svg class="pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" hidden>
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                <span id="timerBtnLabel">Start Focus</span>
+              </button>
+              <button class="btn btn-secondary btn-icon-only" id="timerSkipBtn" title="Complete / Skip Session" aria-label="Complete or Skip Session">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                  <line x1="19" y1="5" x2="19" y2="19"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Timer Session Metrics Footer -->
+            <div class="timer-session-stats">
+              <div class="session-stat-item">
+                <span class="session-stat-val" id="todaySessionsCount">0</span>
+                <span class="session-stat-name">Sessions</span>
+              </div>
+              <div class="session-stat-divider" aria-hidden="true"></div>
+              <div class="session-stat-item">
+                <span class="session-stat-val" id="todayFocusMinutes">0m</span>
+                <span class="session-stat-name">Focused Today</span>
+              </div>
+              <div class="session-stat-divider" aria-hidden="true"></div>
+              <div class="session-stat-item">
+                <span class="session-stat-val" id="activeStreakCount">1 🔥</span>
+                <span class="session-stat-name">Streak</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Widget 2: Subject-wise Study Progress -->
+          <section class="dashboard-card subjects-card" id="subjects" aria-labelledby="subjectsHeading">
+            <div class="card-header">
+              <div class="card-header-title">
+                <div class="card-header-icon green-accent" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="subjectsHeading" class="card-title">Subject Progress</h2>
+                  <p class="card-subtitle">Course completion and focused study hours</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="openAddSubjectModalBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Add</span>
+              </button>
+            </div>
+
+            <!-- Subjects List -->
+            <div class="subjects-list" id="subjectsList" role="list">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+
+          <!-- Widget 3: Weekly Activity Chart & Performance -->
+          <section class="dashboard-card analytics-card" id="stats" aria-labelledby="analyticsHeading">
+            <div class="card-header">
+              <div class="card-header-title">
+                <div class="card-header-icon mocha-accent" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="analyticsHeading" class="card-title">Weekly Focus Activity</h2>
+                  <p class="card-subtitle">Daily focus distribution over the past 7 days</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CSS Bar Chart Component -->
+            <div class="weekly-chart-wrapper">
+              <div class="weekly-bar-chart" id="weeklyBarChart" aria-label="Weekly study hours bar chart">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+
+            <div class="weekly-summary-row">
+              <div class="summary-pill">
+                <span class="summary-label">Week Total:</span>
+                <span class="summary-value" id="chartTotalHours">0h 0m</span>
+              </div>
+              <div class="summary-pill">
+                <span class="summary-label">Daily Avg:</span>
+                <span class="summary-value" id="chartDailyAvg">0m</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Sticky Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation">
+    <a href="#dashboard" class="bottom-nav-item active" data-section="dashboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="#tasks" class="bottom-nav-item" data-section="tasks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+      </svg>
+      <span>Tasks</span>
+    </a>
+    <button class="bottom-nav-fab" id="mobileFabBtn" aria-label="Quick add study task">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+    <a href="#timer" class="bottom-nav-item" data-section="timer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      <span>Timer</span>
+    </a>
+    <a href="#subjects" class="bottom-nav-item" data-section="subjects">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Subjects</span>
+    </a>
+  </nav>
+
+  <!-- MODAL 1: Add / Edit Study Task -->
+  <dialog class="modal-dialog" id="taskModal" aria-labelledby="taskModalTitle" aria-modal="true">
+    <div class="modal-wrapper">
+      <div class="modal-header">
+        <h3 class="modal-title" id="taskModalTitle">New Study Task</h3>
+        <button class="modal-close-btn icon-btn" id="closeTaskModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="taskForm">
+        <input type="hidden" id="taskIdInput">
+
+        <div class="form-group">
+          <label for="taskTitleInput" class="form-label">Task Title <span class="required">*</span></label>
+          <input type="text" id="taskTitleInput" class="form-input" placeholder="e.g. Complete Binary Trees assignment" required maxlength="100">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskSubjectSelect" class="form-label">Subject <span class="required">*</span></label>
+            <select id="taskSubjectSelect" class="form-select" required>
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskPrioritySelect" class="form-label">Priority</label>
+            <select id="taskPrioritySelect" class="form-select">
+              <option value="high">High Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDueDateInput" class="form-label">Due Date <span class="required">*</span></label>
+            <input type="date" id="taskDueDateInput" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label for="taskPomodorosInput" class="form-label">Estimated Pomodoros (25m)</label>
+            <input type="number" id="taskPomodorosInput" class="form-input" min="1" max="10" value="2">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskNotesInput" class="form-label">Notes & Details (Optional)</label>
+          <textarea id="taskNotesInput" class="form-textarea" placeholder="Add chapters, reference links, or specific exercises..." rows="3" maxlength="300"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTaskModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskBtn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: Add / Edit Subject -->
+  <dialog class="modal-dialog" id="subjectModal" aria-labelledby="subjectModalTitle" aria-modal="true">
+    <div class="modal-wrapper">
+      <div class="modal-header">
+        <h3 class="modal-title" id="subjectModalTitle">Add Subject</h3>
+        <button class="modal-close-btn icon-btn" id="closeSubjectModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="subjectForm">
+        <input type="hidden" id="subjectIdInput">
+
+        <div class="form-group">
+          <label for="subjectNameInput" class="form-label">Subject Name <span class="required">*</span></label>
+          <input type="text" id="subjectNameInput" class="form-input" placeholder="e.g. Distributed Systems" required maxlength="50">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="subjectTargetHoursInput" class="form-label">Weekly Target (Hours)</label>
+            <input type="number" id="subjectTargetHoursInput" class="form-input" min="1" max="50" value="5" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Accent Color</label>
+            <div class="color-palette-options" id="colorPickerRow">
+              <label class="color-option">
+                <input type="radio" name="subjectColor" value="#8E6852" aria-label="Mocha color" checked>
+                <span class="color-swatch" style="background-color: #8E6852" title="Mocha"></span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="subjectColor" value="#4A7C9B" aria-label="Soft Blue color">
+                <span class="color-swatch" style="background-color: #4A7C9B" title="Soft Blue"></span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="subjectColor" value="#5B8A72" aria-label="Sage Green color">
+                <span class="color-swatch" style="background-color: #5B8A72" title="Sage Green"></span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="subjectColor" value="#C25B4E" aria-label="Terracotta color">
+                <span class="color-swatch" style="background-color: #C25B4E" title="Terracotta"></span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="subjectColor" value="#C98028" aria-label="Warm Amber color">
+                <span class="color-swatch" style="background-color: #C98028" title="Warm Amber"></span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="subjectColor" value="#7C789E" aria-label="Muted Purple color">
+                <span class="color-swatch" style="background-color: #7C789E" title="Muted Purple"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelSubjectModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: Student Profile Settings -->
+  <dialog class="modal-dialog" id="profileModal" aria-labelledby="profileModalTitle" aria-modal="true">
+    <div class="modal-wrapper">
+      <div class="modal-header">
+        <h3 class="modal-title" id="profileModalTitle">Student Profile</h3>
+        <button class="modal-close-btn icon-btn" id="closeProfileModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="profileForm">
+        <div class="form-group">
+          <label for="profileNameInput" class="form-label">Your Name</label>
+          <input type="text" id="profileNameInput" class="form-input" placeholder="e.g. Gaurav" required maxlength="40">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="profileDailyGoalInput" class="form-label">Daily Focus Goal (Hours)</label>
+            <input type="number" id="profileDailyGoalInput" class="form-input" min="1" max="16" value="3" step="0.5">
+          </div>
+          <div class="form-group">
+            <label for="profileWeeklyGoalInput" class="form-label">Weekly Focus Goal (Hours)</label>
+            <input type="number" id="profileWeeklyGoalInput" class="form-input" min="5" max="80" value="20">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelProfileModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Profile</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Audio Chime Synth: Pure Web Audio API synthesized inside script.js -->
+  <script src="script.js"></script>
+</body>
+</html>
